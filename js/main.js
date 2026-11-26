@@ -1,4 +1,4 @@
-/* Ankerman · sitio público. JavaScript simple, sin dependencias ni compilación. */
+/* Anckermann · sitio público. JavaScript simple, sin dependencias ni compilación. */
 (function () {
   'use strict';
 
@@ -23,7 +23,7 @@
     if (!valor) return;
     el.textContent = valor;
     el.classList.remove('ph-tag');
-    var fila = el.closest('.row');
+    var fila = el.closest('.row, .fab-row');
     if (fila && enlaces[clave] && fila.tagName === 'A') {
       fila.setAttribute('href', enlaces[clave](valor));
       if (clave === 'whatsapp') { fila.setAttribute('target', '_blank'); fila.setAttribute('rel', 'noopener'); }
@@ -154,4 +154,26 @@
         .then(function () { enviar.disabled = false; });
     });
   }
+})();
+
+/* Botón flotante 'Contáctanos': abre y cierra el panel con WhatsApp, correo y teléfono */
+(function () {
+  'use strict';
+  var fab = document.getElementById('fab'), btn = document.getElementById('fab-btn'), panel = document.getElementById('fab-panel');
+  if (!fab || !btn || !panel) return;
+  var lbl = btn.querySelector('.fab-lbl');
+  function poner(abrir) {
+    fab.classList.toggle('open', abrir);
+    panel.hidden = !abrir;
+    btn.setAttribute('aria-expanded', String(abrir));
+    if (lbl) lbl.textContent = abrir ? 'Cerrar' : 'Contáctanos';
+  }
+  btn.addEventListener('click', function () { poner(panel.hidden); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { poner(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !fab.contains(e.target)) poner(false); });
+  /* Sin dato todavía: la fila lleva al formulario de contacto */
+  Array.prototype.forEach.call(panel.querySelectorAll('a.fab-row'), function (a) {
+    if (!a.getAttribute('href')) a.setAttribute('href', '#contacto');
+    a.addEventListener('click', function () { poner(false); });
+  });
 })();

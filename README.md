@@ -1,6 +1,6 @@
-# Ankerman · sitio público
+# Anckermann · sitio público
 
-Página web pública de Ankerman (estudio fotográfico, Guatemala): carnés con foto, servicios, galería, cómo trabajan y contacto.
+Página web pública de Anckermann (estudio fotográfico, Guatemala): carnés con foto, servicios, galería, cómo trabajan y contacto.
 
 Es un **sitio estático** (HTML, CSS y JavaScript simples). No tiene dependencias, no se compila y **no comparte nada con el sistema interno de carnetización** (`carnets-saas`): se publica por separado.
 
@@ -18,7 +18,7 @@ y entra a http://localhost:8080.
 
 | Qué | Dónde |
 |---|---|
-| Teléfono, WhatsApp, correo, dirección y horario | `js/config.js` (lo vacío se ve como etiqueta amarilla, por ejemplo `[TELÉFONO]`) |
+| Teléfono, WhatsApp, correo, dirección y horario | `js/config.js` (lo vacío se ve como etiqueta amarilla, como `[TELÉFONO]`) |
 | Fotos de la galería | `assets/galeria/01.jpg` a `08.jpg` (se reemplazan solas; sin foto se ve un cuadro de color) |
 | Textos y secciones | `index.html` |
 | Colores, tipografía y animaciones | `css/styles.css` (los colores están al inicio, en `:root`) |
@@ -43,7 +43,7 @@ También se puede publicar desde la terminal con la CLI de Static Web Apps: `swa
 
 Un sitio estático no puede recibir mensajes por sí solo. Mientras `formEndpoint` esté vacío, el formulario **avisa que aún no está conectado y no simula el envío**.
 
-Cuando exista el endpoint del sistema de Ankerman (módulo 3.9, «el formulario entra directo al sistema»):
+Cuando exista el endpoint del sistema de Anckermann (módulo 3.9, «el formulario entra directo al sistema»):
 
 1. Pon su URL en `formEndpoint` (`js/config.js`).
 2. Agrega ese origen a `connect-src` en `staticwebapp.config.json`.
@@ -59,6 +59,6 @@ Las tipografías (Bricolage Grotesque y DM Sans) se cargan desde Google Fonts. S
 
 - Datos de contacto reales (`js/config.js`).
 - Fotos reales de la galería.
-- Logo oficial de Ankerman, si existe (hoy se usa una marca dibujada: un carné con foto).
+- Logo oficial de Anckermann, si existe (hoy se usa una marca dibujada: un carné con foto).
 - Confirmar los números de la sección «30+ años, 200+ clientes, 100+ carnés por semana».
 - Aviso de privacidad, si se va a recibir datos por el formulario.
