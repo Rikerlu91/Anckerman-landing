@@ -105,12 +105,68 @@
     actualizarAutoplay();
   }
 
-  /* Galería: si existe assets/galeria/NN.jpg, reemplaza el cuadro de color por la foto */
-  $$('.tile[data-img]').forEach(function (t) {
-    var img = new Image();
-    img.alt = '';
-    img.onload = function () { img.className = 'tile-img'; t.insertBefore(img, t.firstChild); t.classList.add('has-img'); };
-    img.src = t.getAttribute('data-img');
+  /* Galería: al tocar un carné se abre en grande; anterior / siguiente con botones, flechas del teclado o deslizando */
+  var items = $$('.carne-item');
+  var visor = $('#visor');
+  if (items.length && visor && typeof visor.showModal === 'function') {
+    var vImg = $('#visor-img'), vCap = $('#visor-cap'), vCont = $('#visor-cont');
+    var actual = 0, inicioX = null, deslizo = false, origen = null;
+    var mostrar = function (i) {
+      actual = (i + items.length) % items.length;
+      var it = items[actual], img = $('img', it);
+      vImg.classList.toggle('v', it.classList.contains('v'));
+      vImg.src = img.getAttribute('src');
+      vImg.alt = img.alt;
+      vCap.textContent = '';
+      var b = document.createElement('b');
+      b.textContent = it.getAttribute('data-tipo') || '';
+      vCap.appendChild(b);
+      vCap.appendChild(document.createTextNode(it.classList.contains('v') ? 'Carné vertical' : 'Carné horizontal'));
+      vCont.textContent = (actual + 1) + ' de ' + items.length;
+      // Deja lista la imagen de al lado para que el cambio sea inmediato
+      [actual + 1, actual - 1].forEach(function (j) { new Image().src = $('img', items[(j + items.length) % items.length]).getAttribute('src'); });
+      if (!reduce) { vImg.style.animation = 'none'; void vImg.offsetWidth; vImg.style.animation = ''; }
+    };
+    var cerrar = function () { visor.close(); };
+    items.forEach(function (it, i) {
+      it.addEventListener('click', function () {
+        origen = it;
+        mostrar(i);
+        document.documentElement.classList.add('visor-abierto');
+        visor.showModal();
+      });
+    });
+    visor.addEventListener('close', function () {
+      document.documentElement.classList.remove('visor-abierto');
+      if (origen) origen.focus();
+    });
+    $('.visor-cerrar', visor).addEventListener('click', cerrar);
+    $('.visor-prev', visor).addEventListener('click', function () { mostrar(actual - 1); });
+    $('.visor-sig', visor).addEventListener('click', function () { mostrar(actual + 1); });
+    // Tocar fuera del carné (en el fondo oscuro) cierra; si fue un deslizamiento, no
+    visor.addEventListener('click', function (e) {
+      if (deslizo) { deslizo = false; return; }
+      if (e.target === visor || e.target.classList.contains('visor-fig')) cerrar();
+    });
+    visor.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(actual + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(actual - 1); }
+    });
+    visor.addEventListener('pointerdown', function (e) { inicioX = e.clientX; deslizo = false; });
+    visor.addEventListener('pointerup', function (e) {
+      if (inicioX === null) return;
+      var dx = e.clientX - inicioX;
+      inicioX = null;
+      if (Math.abs(dx) > 50) { deslizo = true; mostrar(actual + (dx < 0 ? 1 : -1)); }
+    });
+  }
+
+  /* Botones que llevan al formulario con el tipo de solicitud ya elegido */
+  $$('[data-tipo-solicitud]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sel = $('#f-tipo'), v = a.getAttribute('data-tipo-solicitud');
+      if (sel && Array.prototype.some.call(sel.options, function (o) { return o.value === v; })) sel.value = v;
+    });
   });
 
   /* Formulario de cotización */

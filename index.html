@@ -47,6 +47,8 @@
     <symbol id="i-badge" viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 3v2.5h4V3M9.5 11h5M9.5 14.5h5M9.5 18h3"/></symbol>
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
   </defs>
 </svg>
 
@@ -67,6 +69,7 @@
       <a href="#para-quien">Para quién</a>
       <a href="#servicios">Servicios</a>
       <a href="#galeria">Galería</a>
+      <a href="#suministros">Suministros</a>
       <a href="#flujo">Cómo trabajamos</a>
       <a href="#contacto">Contacto</a>
       <a class="btn btn-flash nav-cta" href="#contacto">Pedir cotización</a>
@@ -306,18 +309,171 @@
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">Galería</p>
-      <h2 class="h2">Mira cómo se ve nuestro trabajo.</h2>
-      <p class="lead2">Retratos, equipos y entregas de lote del estudio.</p>
+      <h2 class="h2">Carnés que ya salieron de nuestro estudio.</h2>
+      <p class="lead2">Diseños reales para colegios, iglesias, universidades, cooperativas y empresas, en horizontal y en vertical. Toca cualquiera para verlo en grande.</p>
+      <p class="gal-nota"><svg class="i"><use href="#i-shield-check"/></svg>Diseños reales de nuestros clientes. Por privacidad, las personas son dibujos y los datos son inventados.</p>
     </div>
-    <div class="gal">
-      <figure class="tile rv g1 tw2 th2" data-img="assets/galeria/01.jpg"><figcaption class="cap">Retrato de estudio</figcaption></figure>
-      <figure class="tile rv g2" data-img="assets/galeria/02.jpg"><figcaption class="cap">Carné escolar</figcaption></figure>
-      <figure class="tile rv g3" data-img="assets/galeria/03.jpg"><figcaption class="cap">Visita a empresa</figcaption></figure>
-      <figure class="tile rv g4 th2" data-img="assets/galeria/04.jpg"><figcaption class="cap">Iglesia</figcaption></figure>
-      <figure class="tile rv g5" data-img="assets/galeria/05.jpg"><figcaption class="cap">Equipo de trabajo</figcaption></figure>
-      <figure class="tile rv g6" data-img="assets/galeria/06.jpg"><figcaption class="cap">Entrega de lote</figcaption></figure>
-      <figure class="tile rv g7" data-img="assets/galeria/07.jpg"><figcaption class="cap">Evento</figcaption></figure>
-      <figure class="tile rv g8" data-img="assets/galeria/08.jpg"><figcaption class="cap">Retrato corporativo</figcaption></figure>
+    <div class="gal-carnes rv">
+      <button type="button" class="carne-item" data-tipo="Colegio" aria-label="Ver en grande: carné horizontal de un colegio">
+        <img src="assets/galeria/carnes/carne-01.jpg" width="1200" height="777" loading="lazy" decoding="async" alt="Carné horizontal de un colegio, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Colegio</span>
+      </button>
+      <button type="button" class="carne-item v" data-tipo="Empresa" aria-label="Ver en grande: carné vertical de una empresa">
+        <img src="assets/galeria/carnes/carne-02.jpg" width="777" height="1200" loading="lazy" decoding="async" alt="Carné vertical de una empresa, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Empresa</span>
+      </button>
+      <button type="button" class="carne-item" data-tipo="Iglesia" aria-label="Ver en grande: carné horizontal de una iglesia">
+        <img src="assets/galeria/carnes/carne-03.jpg" width="1200" height="777" loading="lazy" decoding="async" alt="Carné horizontal de una iglesia, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Iglesia</span>
+      </button>
+      <button type="button" class="carne-item v" data-tipo="Universidad" aria-label="Ver en grande: carné vertical de una universidad">
+        <img src="assets/galeria/carnes/carne-04.jpg" width="777" height="1200" loading="lazy" decoding="async" alt="Carné vertical de una universidad, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Universidad</span>
+      </button>
+      <button type="button" class="carne-item" data-tipo="Empresa" aria-label="Ver en grande: carné horizontal de una empresa">
+        <img src="assets/galeria/carnes/carne-05.jpg" width="1200" height="777" loading="lazy" decoding="async" alt="Carné horizontal de una empresa, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Empresa</span>
+      </button>
+      <button type="button" class="carne-item v" data-tipo="Institución" aria-label="Ver en grande: carné vertical de una institución">
+        <img src="assets/galeria/carnes/carne-06.jpg" width="777" height="1200" loading="lazy" decoding="async" alt="Carné vertical de una institución, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Institución</span>
+      </button>
+      <button type="button" class="carne-item" data-tipo="Colegio" aria-label="Ver en grande: carné horizontal de un colegio">
+        <img src="assets/galeria/carnes/carne-07.jpg" width="1200" height="777" loading="lazy" decoding="async" alt="Carné horizontal de un colegio, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Colegio</span>
+      </button>
+      <button type="button" class="carne-item v" data-tipo="Empresa" aria-label="Ver en grande: carné vertical de una empresa">
+        <img src="assets/galeria/carnes/carne-08.jpg" width="777" height="1200" loading="lazy" decoding="async" alt="Carné vertical de una empresa, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Empresa</span>
+      </button>
+      <button type="button" class="carne-item" data-tipo="Colegio" aria-label="Ver en grande: carné horizontal de un colegio">
+        <img src="assets/galeria/carnes/carne-09.jpg" width="1200" height="777" loading="lazy" decoding="async" alt="Carné horizontal de un colegio, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Colegio</span>
+      </button>
+      <button type="button" class="carne-item v" data-tipo="Cooperativa" aria-label="Ver en grande: carné vertical de una cooperativa">
+        <img src="assets/galeria/carnes/carne-10.jpg" width="777" height="1200" loading="lazy" decoding="async" alt="Carné vertical de una cooperativa, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Cooperativa</span>
+      </button>
+      <button type="button" class="carne-item v" data-tipo="Empresa" aria-label="Ver en grande: carné vertical de una empresa">
+        <img src="assets/galeria/carnes/carne-11.jpg" width="777" height="1200" loading="lazy" decoding="async" alt="Carné vertical de una empresa, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Empresa</span>
+      </button>
+      <button type="button" class="carne-item v" data-tipo="Colegio" aria-label="Ver en grande: carné vertical de un colegio">
+        <img src="assets/galeria/carnes/carne-12.jpg" width="777" height="1200" loading="lazy" decoding="async" alt="Carné vertical de un colegio, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Colegio</span>
+      </button>
+      <button type="button" class="carne-item v" data-tipo="Restaurante" aria-label="Ver en grande: carné vertical de un restaurante">
+        <img src="assets/galeria/carnes/carne-13.jpg" width="777" height="1200" loading="lazy" decoding="async" alt="Carné vertical de un restaurante, con una persona dibujada y datos de muestra">
+        <span class="carne-cap">Restaurante</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<dialog class="visor" id="visor" aria-label="Carné en grande">
+  <p class="visor-cont" id="visor-cont" aria-live="polite"></p>
+  <figure class="visor-fig">
+    <img id="visor-img" src="data:," alt="">
+    <figcaption id="visor-cap"></figcaption>
+  </figure>
+  <button type="button" class="visor-btn visor-prev" aria-label="Carné anterior"><svg class="i"><use href="#i-chev-left"/></svg></button>
+  <button type="button" class="visor-btn visor-sig" aria-label="Carné siguiente"><svg class="i"><use href="#i-chev-right"/></svg></button>
+  <button type="button" class="visor-btn visor-cerrar" aria-label="Cerrar"><svg class="i"><use href="#i-close"/></svg></button>
+</dialog>
+
+<!-- Suministros -->
+<section id="suministros" class="sec dark2">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Suministros</p>
+      <h2 class="h2">Todo lo que tu carné necesita.</h2>
+      <p class="lead2">Además de hacer tus carnés, te vendemos con qué llevarlos y con qué imprimirlos.</p>
+    </div>
+    <div class="sum">
+      <article class="sum-card rv">
+        <div class="sum-arte" aria-hidden="true">
+          <svg viewBox="0 0 320 220" class="sum-svg">
+            <defs>
+              <linearGradient id="su-vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+            </defs>
+            <path d="M118 -6 C118 40 150 40 150 46" class="su-cinta"/>
+            <path d="M202 -6 C202 40 170 40 170 46" class="su-cinta"/>
+            <rect x="148" y="40" width="24" height="14" rx="4" class="su-clip"/>
+            <g class="su-vert">
+              <rect x="104" y="50" width="112" height="160" rx="14" class="su-funda"/>
+              <rect x="146" y="58" width="28" height="6" rx="3" class="su-ranura"/>
+              <rect x="112" y="72" width="96" height="130" rx="8" class="su-carne"/>
+              <rect x="112" y="72" width="96" height="30" rx="8" class="su-carne-top"/>
+              <rect x="112" y="92" width="96" height="10" class="su-carne-top"/>
+              <circle cx="160" cy="125" r="18" class="su-foto"/>
+              <rect x="130" y="153" width="60" height="7" rx="3.5" class="su-linea"/>
+              <rect x="140" y="166" width="40" height="5" rx="2.5" class="su-linea2"/>
+              <rect x="104" y="50" width="112" height="160" rx="14" fill="url(#su-vidrio)"/>
+            </g>
+            <g class="su-hor">
+              <rect x="10" y="118" width="98" height="68" rx="10" class="su-funda"/>
+              <rect x="16" y="124" width="86" height="56" rx="6" class="su-carne"/>
+              <rect x="22" y="132" width="24" height="30" rx="4" class="su-foto2"/>
+              <rect x="52" y="136" width="40" height="5" rx="2.5" class="su-linea"/>
+              <rect x="52" y="146" width="28" height="4" rx="2" class="su-linea2"/>
+              <rect x="10" y="118" width="98" height="68" rx="10" fill="url(#su-vidrio)"/>
+            </g>
+            <g class="su-flex">
+              <rect x="226" y="104" width="78" height="104" rx="9" class="su-funda su-funda-flex"/>
+              <rect x="252" y="110" width="26" height="5" rx="2.5" class="su-ranura"/>
+              <rect x="232" y="120" width="66" height="82" rx="5" class="su-carne su-carne-b"/>
+              <circle cx="265" cy="146" r="12" class="su-foto"/>
+              <rect x="246" y="166" width="38" height="5" rx="2.5" class="su-linea"/>
+            </g>
+          </svg>
+        </div>
+        <div class="sum-txt">
+          <h3>Porta carnés y fundas</h3>
+          <p>Para que el carné dure, no se raye y se lleve cómodo todos los días.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>Fundas rígidas y flexibles</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Para carné horizontal o vertical</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Por unidad o para todo tu grupo</li>
+          </ul>
+        </div>
+      </article>
+      <article class="sum-card rv">
+        <div class="sum-arte" aria-hidden="true">
+          <svg viewBox="0 0 320 220" class="sum-svg">
+            <ellipse cx="160" cy="200" rx="128" ry="10" class="su-sombra"/>
+            <rect x="52" y="78" width="216" height="112" rx="20" class="su-imp"/>
+            <rect x="52" y="78" width="216" height="34" rx="20" class="su-imp-top"/>
+            <rect x="52" y="96" width="216" height="16" class="su-imp-top"/>
+            <rect x="82" y="104" width="156" height="10" rx="5" class="su-boca"/>
+            <rect x="74" y="140" width="56" height="30" rx="7" class="su-pantalla"/>
+            <rect x="82" y="148" width="26" height="5" rx="2.5" class="su-pant-l"/>
+            <rect x="82" y="157" width="38" height="4" rx="2" class="su-pant-l2"/>
+            <circle cx="228" cy="155" r="9" class="su-boton"/>
+            <circle cx="202" cy="155" r="5" class="su-led"/>
+            <g class="su-sale">
+              <rect x="108" y="14" width="104" height="92" rx="4" class="su-carne"/>
+              <rect x="122" y="28" width="52" height="7" rx="3.5" class="su-linea"/>
+              <rect x="122" y="44" width="76" height="5" rx="2.5" class="su-linea2"/>
+              <rect x="122" y="56" width="70" height="5" rx="2.5" class="su-linea2"/>
+              <rect x="122" y="68" width="76" height="5" rx="2.5" class="su-linea2"/>
+              <rect x="122" y="80" width="46" height="5" rx="2.5" class="su-linea2"/>
+            </g>
+            <rect x="74" y="104" width="172" height="12" rx="6" class="su-imp-top"/>
+          </svg>
+        </div>
+        <div class="sum-txt">
+          <h3>Impresoras</h3>
+          <p>Te ayudamos a elegir la impresora adecuada para tu oficina, colegio o negocio.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg>Varias marcas y modelos</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Te asesoramos según lo que necesitas imprimir</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Pregúntanos por disponibilidad y precio</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="sum-cta rv">
+      <a class="btn btn-flash" href="#contacto" data-tipo-solicitud="Suministros (porta carnés o impresoras)">Cotizar suministros <svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -439,6 +595,7 @@
               <option>Carnés para una iglesia o institución</option>
               <option>Carnés de visitante o evento</option>
               <option>Fotografía de estudio</option>
+              <option>Suministros (porta carnés o impresoras)</option>
               <option>Otro</option>
             </select>
           </div>
