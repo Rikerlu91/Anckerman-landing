@@ -169,12 +169,19 @@
     });
   });
 
-  /* Formulario de cotización */
+  /* Formulario de cotización: se envía como JSON a la API del sistema (formEndpoint), sin cookies.
+     La API vuelve a validar todo; aquí solo se ayuda a la persona a corregir antes de enviar. */
   var form = $('#form'), msg = $('#msg');
+  var abierto = Date.now(); /* para que la API reconozca a los robots, que envían al instante */
   function aviso(clase, texto) {
     msg.className = 'msg ' + clase;
     msg.textContent = texto;
     msg.hidden = false;
+  }
+  function contactoValido(v) {
+    if (/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(v)) return true;
+    var digitos = v.replace(/\D/g, '').length;
+    return /^[0-9+()\-\s.]{8,30}$/.test(v) && digitos >= 8 && digitos <= 15;
   }
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -188,20 +195,37 @@
         aviso('warn', 'El formulario todavía no está conectado, así que tu solicitud no se envió. Escríbenos por teléfono, WhatsApp o correo.');
         return;
       }
+      var contacto = form.contacto.value.trim();
+      if (!contactoValido(contacto)) {
+        aviso('warn', 'Escribe un teléfono de 8 dígitos o más, o un correo válido, para poder responderte.');
+        form.contacto.focus();
+        return;
+      }
       var datos = {
         nombre: form.nombre.value.trim(),
         organizacion: form.organizacion.value.trim(),
         tipo: form.tipo.value,
         cantidad: form.cantidad.value ? Number(form.cantidad.value) : null,
-        contacto: form.contacto.value.trim(),
-        mensaje: form.mensaje.value.trim()
+        contacto: contacto,
+        mensaje: form.mensaje.value.trim(),
+        website: form.website ? form.website.value : '',
+        tiempo: Date.now() - abierto
       };
       var enviar = $('button[type="submit"]', form);
       enviar.disabled = true;
-      fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
+      fetch(C.formEndpoint, { method: 'POST', mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
         .then(function (r) {
+          if (r.status === 429) {
+            aviso('warn', 'Recibimos varias solicitudes desde tu conexión. Inténtalo más tarde o escríbenos por teléfono o WhatsApp.');
+            return;
+          }
+          if (r.status === 400) {
+            aviso('warn', 'Revisa tu nombre y tu teléfono o correo, y vuelve a enviarla.');
+            return;
+          }
           if (!r.ok) throw new Error('http ' + r.status);
           form.reset();
+          abierto = Date.now();
           aviso('ok', 'Listo, recibimos tu solicitud. Te escribimos pronto para confirmar los detalles.');
         })
         .catch(function () {
