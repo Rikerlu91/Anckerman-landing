@@ -10,5 +10,5 @@ window.ANKERMAN_CONFIG = {
   // Dirección a la que el formulario envía la solicitud (POST con JSON).
   // Mientras esté vacía, el formulario avisa que aún no está conectado y NO simula el envío.
   // Si la pones, agrega ese mismo origen a "connect-src" en staticwebapp.config.json.
-  formEndpoint: ''
+  formEndpoint: 'https://ankerman-api-ank01.azurewebsites.net/publico/solicitudes'
 };
